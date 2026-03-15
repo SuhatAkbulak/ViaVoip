@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Vercel-style UI kit base */
+body {
+  @apply bg-vg-bg text-vg-fg antialiased font-sans;
+}

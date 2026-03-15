@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ViaGuard.API/ViaGuard.API.csproj" />
+    <Project Path="src/ViaGuard.Core/ViaGuard.Core.csproj" />
+    <Project Path="src/ViaGuard.Infrastructure/ViaGuard.Infrastructure.csproj" />
+    <Project Path="src/ViaGuard.Services/ViaGuard.Services.csproj" />
+  </Folder>
+</Solution>

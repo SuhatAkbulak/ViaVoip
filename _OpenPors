@@ -1,0 +1,27 @@
+root@user:~# sudo ufw status numbered
+Status: active
+
+[ 1] 5060/udp                   ALLOW IN    185.88.7.0/24             
+[ 2] 5060/udp                   ALLOW IN    176.232.182.222           
+[ 3] 22/tcp                     ALLOW IN    Anywhere                  
+[ 4] 80/tcp                     ALLOW IN    Anywhere                  
+[ 5] 443/tcp                    ALLOW IN    Anywhere                  
+[ 6] 10000:10100/udp            ALLOW IN    Anywhere                  
+[ 7] 5060/udp (v6)              DENY IN     Anywhere (v6)             
+[ 8] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[ 9] 80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[10] 443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+[11] 10000:10100/udp (v6)       ALLOW IN    Anywhere (v6)             
+
+ 
+
+ 
+sudo iptables -F DOCKER-USER
+
+sudo iptables -I DOCKER-USER -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+sudo iptables -A DOCKER-USER -p tcp --dport 22 -j ACCEPT
+
+sudo iptables -A DOCKER-USER -s 185.88.7.0/24 -p udp --dport 5060 -j ACCEPT
+
+sudo iptables -A DOCKER-USER -p udp --dport 5060 -j DROP

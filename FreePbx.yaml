@@ -1,0 +1,74 @@
+version: "3.9"
+
+networks:
+  pbxnet:
+    driver: bridge
+
+services:
+  izpbx-db:
+    image: mariadb:10.11
+    container_name: izpbx-db
+    environment:
+      MYSQL_ROOT_PASSWORD: "kJS9js4DsJ9JSECUR!"
+      MYSQL_DATABASE: asterisk
+      MYSQL_USER: asterisk
+      MYSQL_PASSWORD: "JnahuaDIjdDoDJdD"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pkJS9js4DsJ9JSECUR!"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - izpbx_db_data:/var/lib/mysql
+    restart: unless-stopped
+    networks:
+      - pbxnet
+
+  izpbx:
+    image: izdock/izpbx-asterisk:latest
+    container_name: izpbx
+    privileged: true
+    cap_add:
+      - SYS_PTRACE
+      - SYS_ADMIN
+      - NET_ADMIN
+    # Dışarı açılacak kapılar (Arayüz ve Telefonlar için)
+    ports:
+      - "80:80"        # Web GUI
+      - "443:443"      # Web GUI SSL
+      - "5060:5060/udp" # SIP UDP
+      - "5060:5060/tcp" # SIP TCP
+      - "5160:5160/udp" # PJSIP
+      - "10000-10100:10000-10100/udp" # Ses (RTP)
+    depends_on:
+      izpbx-db:
+        condition: service_healthy
+    environment:
+      MYSQL_ROOT_PASSWORD: "kJS9js4DsJ9JSECUR!" 
+      MYSQL_SERVER: izpbx-db
+      MYSQL_DATABASE: asterisk
+      MYSQL_USER: asterisk
+      MYSQL_PASSWORD: "JnahuaDIjdDoDJdD"
+      APP_DATA: /data
+    volumes:
+      - izpbx_data:/data
+    restart: unless-stopped
+    networks:
+      - pbxnet
+
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: mssql
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "CkILAqaFvxxcRJPk123!" # MSSQL karmaşık şifre ister, sonuna ekleme yaptım
+    volumes:
+      - mssql_data:/var/opt/mssql
+    restart: unless-stopped
+    networks:
+      - pbxnet
+
+volumes:
+  izpbx_db_data:
+  izpbx_data:
+  mssql_data:

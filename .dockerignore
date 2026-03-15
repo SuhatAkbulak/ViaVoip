@@ -1,0 +1,56 @@
+# —— Tüm .md dosyaları (Docker imajına dahil etme) ——
+*.md
+**/*.md
+
+# —— Git ve IDE ——
+.git
+.gitignore
+.gitattributes
+.idea
+.vscode
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# —— .NET build çıktıları ——
+**/bin
+**/obj
+**/*.user
+**/out
+
+# —— Node (frontend) ——
+**/node_modules
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/.npm
+**/.yarn
+**/dist
+
+# —— Ortam ve hassas dosyalar ——
+.env
+.env.*
+!.env.example
+*.pfx
+
+# —— Dokümantasyon klasörleri (içinde .md vb.) ——
+DOCS
+
+# —— Geçici ve log ——
+**/tmp
+**/temp
+**/*.log
+**/.DS_Store
+
+# —— Test / coverage (isteğe bağlı imajda istemezsen) ——
+**/coverage
+**/.nyc_output
+**/*.Tests
+**/tests
+
+# —— Diğer ——
+**/*.har
+**/*.zip
+**/Thumbs.db
+.DOCS
